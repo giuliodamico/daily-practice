@@ -28,7 +28,7 @@ One exercise a day in SQL, Python, pandas, statistics and machine learning. Each
 
 - 2026-12-18 · `sql` · [Second highest salary](sql/2026/12-18-second-highest-salary.sql)
 
-_Updated 2026-12-18_
+_Updated 2026-12-19_
 <!-- STATS:END -->
 
 ## Structure
@@ -51,9 +51,11 @@ _Updated 2026-12-18_
 ## Workflow
 
 ```bash
-python new.py sql "Department top three salaries" --source <link>
-# solve it, add asserts for Python files
-git add . && git commit -m "sql: Department top three salaries" && git push
+python3 next.py          # suggests the next exercise and copies the command
+# paste the command: it creates the file, then solve the problem at the link
+git add . && git commit -m "sql: Second Highest Salary" && git push
 ```
+
+`next.py` draws from a curated catalog in `tools/catalog.py` (LeetCode SQL 50 in SQL and pandas, classic algorithm problems, statistics and ML from scratch), skips what is already solved and rotates categories. Options: `python3 next.py sql`, `-n 3` for three choices, `--random`, `--go` to create the file directly. `new.py` still works for anything outside the catalog.
 
 A pre-commit hook refreshes the progress table above on every commit (`python tools/install_hook.py` to install it). `python tools/run_all.py` runs all Python solutions locally, the same check CI runs.

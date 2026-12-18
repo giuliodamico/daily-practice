@@ -6,6 +6,8 @@ Usage:
     python new.py pandas "Rolling 7-day average"
     python new.py aoc "Day 18" --date 2026-12-18
     python new.py --list
+
+Use next.py to get a suggestion with the command ready to paste.
 """
 from __future__ import annotations
 
@@ -22,9 +24,9 @@ Title: {title}
 Date: {date}
 Category: {category}
 Source: {source}
-Difficulty:
+Difficulty: {difficulty}
 
-Problem:
+Problem: {problem}
 
 Approach:
 
@@ -46,6 +48,8 @@ Title: {title}
 Date: {date}
 Category: aoc
 Source: {source}
+
+Problem: {problem}
 
 Approach:
 """
@@ -77,9 +81,9 @@ SQL_TEMPLATE = """-- Title: {title}
 -- Date: {date}
 -- Category: sql
 -- Source: {source}
--- Difficulty:
+-- Difficulty: {difficulty}
 --
--- Problem:
+-- Problem: {problem}
 --
 -- Approach:
 
@@ -109,6 +113,8 @@ def main() -> int:
     p.add_argument("category", nargs="?", choices=sorted(CATEGORIES))
     p.add_argument("title", nargs="?")
     p.add_argument("--source", default="", help="link to the problem")
+    p.add_argument("--difficulty", default="", help="Easy / Medium / Hard")
+    p.add_argument("--problem", default="", help="one-line problem statement")
     p.add_argument("--date", default=None, help="YYYY-MM-DD, default today")
     p.add_argument("--open", action="store_true", help="open the file in VS Code")
     p.add_argument("--list", action="store_true", help="list categories")
@@ -129,18 +135,24 @@ def main() -> int:
         return 1
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        template_for(args.category).format(
-            title=args.title, date=day.isoformat(), category=args.category, source=args.source
-        ),
-        encoding="utf-8",
+    text = template_for(args.category).format(
+        title=args.title,
+        date=day.isoformat(),
+        category=args.category,
+        source=args.source,
+        difficulty=args.difficulty,
+        problem=args.problem,
     )
+    path.write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n", encoding="utf-8")
     rel = path.relative_to(ROOT).as_posix()
     print(f"Created {rel}")
     print(f'When done: git add {rel} && git commit -m "{args.category}: {args.title}" && git push')
 
-    if args.open and shutil.which("code"):
-        subprocess.run(["code", str(path)], check=False)
+    if args.open:
+        if shutil.which("code"):
+            subprocess.run(["code", str(path)], check=False)
+        else:
+            print("Tip: in VS Code run 'Shell Command: Install code command in PATH' to enable --open")
     return 0
 
 

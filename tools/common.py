@@ -24,6 +24,14 @@ CATEGORIES: dict[str, str] = {
 # files live at <category>/<YYYY>/<MM>-<DD>-<slug>.<ext>
 STEM_RE = re.compile(r"^(\d{2})-(\d{2})-[a-z0-9-]+$")
 TITLE_RE = re.compile(r"^\s*(?:--|#)?\s*Title:\s*(.+?)\s*$")
+SOURCE_RE = re.compile(r"^\s*(?:--|#)?\s*Source:\s*(\S+)\s*$")
+
+
+def normalize_url(url: str) -> str:
+    url = url.strip().lower().split("?")[0].split("#")[0]
+    url = re.sub(r"^https?://(www\.)?", "", url)
+    url = re.sub(r"/description$", "", url.rstrip("/"))
+    return url.rstrip("/")
 
 
 @dataclass(frozen=True)
@@ -43,6 +51,22 @@ class Exercise:
         except OSError:
             pass
         return self.path.stem[6:].replace("-", " ")
+
+    @property
+    def source(self) -> str:
+        try:
+            with self.path.open(encoding="utf-8") as fh:
+                for _, line in zip(range(12), fh):
+                    m = SOURCE_RE.match(line)
+                    if m:
+                        return m.group(1)
+        except OSError:
+            pass
+        return ""
+
+    @property
+    def slug(self) -> str:
+        return self.path.stem[6:]
 
     @property
     def rel(self) -> str:
