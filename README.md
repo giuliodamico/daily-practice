@@ -7,15 +7,15 @@ One exercise a day in SQL, Python, pandas, statistics and machine learning. Each
 <!-- STATS:START -->
 | Metric | Value |
 |---|---|
-| Exercises solved | 0 |
-| Active days | 0 |
-| Current streak | 0 days |
-| Longest streak | 0 days |
-| Active days, last 30 | 0 / 30 |
+| Exercises solved | 1 |
+| Active days | 1 |
+| Current streak | 1 day |
+| Longest streak | 1 day |
+| Active days, last 30 | 1 / 30 |
 
 | Category | Solved |
 |---|---|
-| sql | 0 |
+| sql | 1 |
 | python | 0 |
 | pandas | 0 |
 | ml | 0 |
@@ -23,6 +23,10 @@ One exercise a day in SQL, Python, pandas, statistics and machine learning. Each
 | leetcode | 0 |
 | aoc | 0 |
 | notes | 0 |
+
+**Latest**
+
+- 2026-12-18 · `sql` · [Second highest salary](sql/2026/12-18-second-highest-salary.sql)
 
 _Updated 2026-12-18_
 <!-- STATS:END -->
