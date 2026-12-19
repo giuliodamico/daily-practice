@@ -7,17 +7,17 @@ One exercise a day in SQL, Python, pandas, statistics and machine learning. Each
 <!-- STATS:START -->
 | Metric | Value |
 |---|---|
-| Exercises solved | 1 |
-| Active days | 1 |
-| Current streak | 1 day |
-| Longest streak | 1 day |
-| Active days, last 30 | 1 / 30 |
+| Exercises solved | 2 |
+| Active days | 2 |
+| Current streak | 2 days |
+| Longest streak | 2 days |
+| Active days, last 30 | 2 / 30 |
 
 | Category | Solved |
 |---|---|
 | sql | 1 |
 | python | 0 |
-| pandas | 0 |
+| pandas | 1 |
 | ml | 0 |
 | stats | 0 |
 | leetcode | 0 |
@@ -26,9 +26,10 @@ One exercise a day in SQL, Python, pandas, statistics and machine learning. Each
 
 **Latest**
 
+- 2026-12-19 · `pandas` · [Recyclable and Low Fat Products](pandas/2026/12-19-recyclable-and-low-fat-products.py)
 - 2026-12-18 · `sql` · [Second highest salary](sql/2026/12-18-second-highest-salary.sql)
 
-_Updated 2026-12-19_
+_Updated 2026-12-20_
 <!-- STATS:END -->
 
 ## Structure
